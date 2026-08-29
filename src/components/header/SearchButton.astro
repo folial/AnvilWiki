@@ -67,6 +67,9 @@ const placeholder = search.placeholder ?? 'Search...';
           {nav.search ?? 'Search'}
         </span>
       </div>
+      <button type="button" class="search-close" data-close-search aria-label={nav.close ?? 'Close'}>
+        {nav.close ?? 'Close'}
+      </button>
       <span class="search-footer-brand">
         <Icon name="lucide:zap" class="h-3 w-3" />
         Powered by Pagefind
@@ -416,6 +419,30 @@ const placeholder = search.placeholder ?? 'Search...';
     opacity: 0.6;
     font-size: 11px;
   }
+  .search-close {
+    display: none;
+  }
+  @media (max-width: 640px) {
+    .search-footer {
+      gap: 10px;
+    }
+    .search-footer-brand {
+      display: none;
+    }
+    .search-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      padding: 0 10px;
+      border: 1px solid hsl(var(--border));
+      border-radius: 6px;
+      background: hsl(var(--background));
+      color: hsl(var(--foreground));
+      font: inherit;
+      cursor: pointer;
+    }
+  }
 </style>
 
 <script is:inline>
@@ -447,36 +474,24 @@ const placeholder = search.placeholder ?? 'Search...';
               showImages: false,
               showEmptyFilters: false,
               // Pagefind maps dist/<dir>/index.html → "/<dir>/" (trailing slash).
-              // The site uses trailingSlash:'never', so those URLs 404 on click.
-              // Strip the trailing slash from every result URL before render.
-              processResult: (result) => {
-                if (result?.url) {
-                  result.url = result.url.replace(/\/+$/, '') || '/';
-                }
-                if (result?.meta?.url) {
-                  result.meta.url = result.meta.url.replace(/\/+$/, '') || '/';
-                }
-                return result;
-              },
+              // The site uses trailingSlash:'always', so keep Pagefind's
+              // trailing slash in every result URL.
               translations: {
                 placeholder,
                 zero_results: noResults,
               },
             });
-            // processResult covers main results, but sub-results (nested
-            // anchors like /bosses/emberfang/#section) are rendered separately
-            // and still carry trailing slashes. Intercept all clicks inside
-            // the results area and rewrite the href on the fly.
+            target.querySelector('input')?.setAttribute('aria-label', placeholder);
+            // Keep nested anchors such as /guides/faq/#section in the same
+            // canonical trailing-slash shape as their result pages.
             target.addEventListener('click', (e) => {
               const link = e.target.closest('a[href]');
               if (!link) return;
               const href = link.getAttribute('href');
               if (!href) return;
-              // Normalize: strip trailing slash before a #anchor or at end.
-              // "/bosses/emberfang/" → "/bosses/emberfang"
-              // "/bosses/emberfang/#anchor" → "/bosses/emberfang#anchor"
+              // Normalize anchors without removing the canonical slash.
               const fixed = href
-                .replace(/\/+(#|$)/, '$1')  // "/.../#anchor" → "/...#anchor", "/.../"  → "/..."
+                .replace(/\/+(#|$)/, '/$1')  // keep the canonical trailing slash
                 || '/';
               if (fixed !== href) {
                 e.preventDefault();
@@ -500,6 +515,12 @@ const placeholder = search.placeholder ?? 'Search...';
     };
 
     trigger.addEventListener('click', openModal);
+
+    modal.querySelector('[data-close-search]')?.addEventListener('click', () => modal.close());
+    modal.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      modal.close();
+    });
 
     document.addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {

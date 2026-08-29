@@ -1,7 +1,7 @@
 {
   "name": "Exark Wiki",
   "short_name": "Exark Wiki",
-  "description": "Complete Exark wiki with guides, codes, tier lists, and tips. Updated by the community.",
+  "description": "Exark guides and reference pages for Great Houses, buildings, crew, relics, builds, and patch notes.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

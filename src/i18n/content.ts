@@ -15,7 +15,7 @@
  * detail = reachability (a URL shared on social media must never break).
  */
 
-import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { defaultLocale, type Locale } from './routing';
 import { slugifyTag } from '~/lib/url';
 
@@ -53,20 +53,22 @@ export async function getEntryWithFallback(
   slug: string,
   locale: Locale,
 ): Promise<ResolvedEntry | null> {
-  // Note: getCollection() returns entry.id WITH the .mdx extension, but
-  // getEntry() expects the id WITHOUT the extension. This is an Astro 5
-  // inconsistency. We always query without extension here.
+  // Content Layer ids may be returned with or without the .mdx extension;
+  // findById accepts both shapes so fallback stays stable across Astro versions.
   const id = `${locale}/${category}/${slug}`;
+  const all = await getCollection('wiki');
+  const findById = (wantedId: string): WikiEntry | undefined =>
+    all.find((entry) => entry.id === wantedId || entry.id === `${wantedId}.mdx`);
 
   // 1. Try the requested locale first.
-  const requested = await getEntry('wiki', id);
+  const requested = findById(id);
   if (requested && isPublished(requested)) {
     return { entry: requested, servedLocale: locale, isFallback: false };
   }
 
   // 2. Fall back to English (default locale).
   if (locale !== defaultLocale) {
-    const fallback = await getEntry('wiki', `${defaultLocale}/${category}/${slug}`);
+    const fallback = findById(`${defaultLocale}/${category}/${slug}`);
     if (fallback && isPublished(fallback)) {
       return { entry: fallback, servedLocale: defaultLocale, isFallback: true };
     }

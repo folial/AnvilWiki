@@ -58,13 +58,19 @@ export interface SiteConfig {
 export const site: SiteConfig = {
   name: 'Exark Wiki',
   shortName: 'Exark Wiki',
-  description: 'Complete Exark wiki with guides, codes, tier lists, and tips. Updated by the community.',
+  description: 'Exark fan wiki with beginner guides, Great Houses, buildings, crew, relics, builds, and patch notes.',
   domain: 'exarkwiki.online',
   tagline: 'Build your ark. Survive the voyage.',
   legalNotice: 'Exark Wiki is a fan-made community site. Not affiliated with or endorsed by the game developer.',
   social: {
     official: 'https://store.steampowered.com/app/3435610/Exark/',
+    discord: 'https://discord.gg/q6wqtaenNp',
   },
+  sameAs: [
+    'https://store.steampowered.com/app/3435610/Exark/',
+    'https://goblinzstudio.com/game/exark/',
+    'https://discord.gg/q6wqtaenNp',
+  ],
   game: {
     name: 'Exark',
     platform: 'Steam',
@@ -76,6 +82,7 @@ export const site: SiteConfig = {
   // update these in src/config/site.ts to match (wrong dims mis-crop share cards).
   ogImageWidth: 1200,
   ogImageHeight: 630,
+  defaultAuthor: 'Exark Wiki Editorial Team',
 };
 
 /** Absolute site URL (no trailing slash). Falls back to the Astro `site` config. */

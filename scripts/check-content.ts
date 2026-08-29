@@ -8,7 +8,7 @@
  *   1. No H1 in the body (`# ...`) — H1 is rendered from frontmatter title.
  *   2. Headings must not skip levels (H2 → H4 without an H3 in between).
  *   3. Images need alt text (`![alt](src)`, empty `![](src)` fails).
- *   4. Internal MD links must not end with "/" (site is trailingSlash:'never').
+ *   4. Internal MD links must use the canonical trailing slash.
  *
  * Style: warnings don't fail the build; errors exit 1 (can gate CI).
  *
@@ -78,10 +78,14 @@ for (const file of files) {
       if (!alt.trim()) error(file, ln, `image without alt text: ${m.slice(0, 60)}`);
     }
 
-    // 4. Trailing-slash internal links (trailingSlash: 'never').
-    const links = line.match(/\]\((\/[^)#\s]*\/)\)/g) ?? [];
+    // 4. Canonical trailing-slash internal links (trailingSlash: 'always').
+    const links = line.match(/\]\((\/[^)#\s]*(?:#[^)]*)?)\)/g) ?? [];
     for (const m of links) {
-      error(file, ln, `internal link ends with "/" (trailingSlash never): ${m.slice(0, 60)}`);
+      const target = m.match(/\]\(([^)]+)\)/)?.[1] ?? '';
+      const pathOnly = target.split('#')[0].split('?')[0];
+      if (pathOnly !== '/' && !pathOnly.endsWith('/')) {
+        error(file, ln, `internal link needs a trailing slash (trailingSlash always): ${m.slice(0, 60)}`);
+      }
     }
   });
 }

@@ -28,6 +28,10 @@ const wiki = defineCollection({
       date: z.coerce.date(),
       lastModified: z.coerce.date().optional(),
       image: image().optional(),
+      /** Descriptive alt text for the article cover (especially useful for tooltip captures). */
+      imageAlt: z.string().max(200).optional(),
+      /** Visible caption for the article cover, including a source/timecode when needed. */
+      imageCaption: z.string().max(240).optional(),
       tags: z.array(z.string()).default([]),
       noindex: z.boolean().default(false),
       /**
@@ -45,6 +49,15 @@ const wiki = defineCollection({
       summary: z.string().max(200).optional(),
       /** Article author name (E-E-A-T signal). Falls back to site.defaultAuthor. */
       author: z.string().optional(),
+      /** Source links used to verify the article and shown in the article footer. */
+      sources: z
+        .array(
+          z.object({
+            label: z.string().max(120),
+            url: z.string().url(),
+          }),
+        )
+        .default([]),
       /**
        * Optional structured boss stats — rendered as a scannable data card
        * (BossStatCard) above the article body. Values are strings so authors

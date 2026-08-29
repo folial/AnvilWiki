@@ -43,7 +43,7 @@ describe('SEO helpers', () => {
       expect(json.headline).toBe('Test Article');
       expect(json.datePublished).toContain('2026-01-01');
       expect(json.image).toMatch(/^https?:\/\//);
-      expect(json.mainEntityOfPage['@id']).toMatch(/\/bosses\/test-slug$/);
+      expect(json.mainEntityOfPage['@id']).toMatch(/\/bosses\/test-slug\/$/);
     });
 
     it('uses dateModified when provided, otherwise falls back to datePublished', () => {
@@ -69,6 +69,21 @@ describe('SEO helpers', () => {
         locale: 'en',
       });
       expect(noModified.dateModified).toContain('2026-01-01');
+    });
+
+    it('supports an editorial organization as the visible author', () => {
+      const json = articleJsonLd({
+        title: 'Test Article',
+        description: 'A test article description.',
+        datePublished: new Date('2026-01-01'),
+        category: 'guides',
+        slug: 'test-article',
+        locale: 'en',
+        authorName: 'Exark Wiki Editorial Team',
+        authorType: 'Organization',
+      });
+      expect(json.author['@type']).toBe('Organization');
+      expect(json.author.name).toBe('Exark Wiki Editorial Team');
     });
   });
 
