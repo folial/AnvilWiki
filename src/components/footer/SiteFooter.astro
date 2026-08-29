@@ -71,10 +71,14 @@ const legalLinks = ['about', 'faq', 'privacyPolicy', 'termsOfService', 'copyrigh
             legalLinks.map((key) => (
               <li>
                 <a
-                  href={localizePath(
-                    `/${key === 'privacyPolicy' ? 'privacy-policy' : key === 'termsOfService' ? 'terms-of-service' : key}`,
-                    locale,
-                  )}
+                  href={
+                    key === 'faq'
+                      ? localizePath('/guides/faq', locale)
+                      : localizePath(
+                          `/${key === 'privacyPolicy' ? 'privacy-policy' : key === 'termsOfService' ? 'terms-of-service' : key}`,
+                          locale,
+                        )
+                  }
                   class="text-sm text-foreground/80 transition hover:text-nav"
                 >
                   {footer[key]}

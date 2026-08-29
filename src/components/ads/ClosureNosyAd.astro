@@ -1,0 +1,106 @@
+---
+/**
+ * ClosureNosyAd — consent-gated third-party ad slot.
+ *
+ * The network's iframe units use the global `atOptions` object immediately
+ * before their loader script. The actual script injection is centralized in
+ * BaseLayout.astro so multiple units load sequentially and do not overwrite
+ * each other's options.
+ *
+ * Enable locally/at build time with:
+ *   PUBLIC_CLOSURENOSY_ADS=true
+ *
+ * The supplied network code is intentionally kept out of MDX so article
+ * authors cannot accidentally add duplicate IDs or unreviewed scripts.
+ */
+import { getUi } from '~/i18n/ui';
+import { isLocale } from '~/i18n/routing';
+
+interface Props {
+  variant: 'native' | 'rectangle' | 'mobileBanner' | 'leaderboard';
+  /** Optional media query used to avoid loading an off-screen format. */
+  media?: string;
+  /** Optional CSS class for the outer ad container. */
+  class?: string;
+  /** Optional label override above the ad. */
+  label?: string;
+}
+
+interface AdConfig {
+  src: string;
+  options: Record<string, unknown>;
+  containerId?: string;
+  frameClass: string;
+}
+
+const ads: Record<Props['variant'], AdConfig> = {
+  native: {
+    src: 'https://closurenosy.com/39fc366e563d30ae34e580390ab13a72/invoke.js',
+    options: {},
+    containerId: 'container-39fc366e563d30ae34e580390ab13a72',
+    frameClass: 'min-h-[100px] w-full max-w-xl',
+  },
+  rectangle: {
+    src: 'https://closurenosy.com/70e02f157981ec0b52ecc2ddcf49563d/invoke.js',
+    options: {
+      key: '70e02f157981ec0b52ecc2ddcf49563d',
+      format: 'iframe',
+      height: 250,
+      width: 300,
+      params: {},
+    },
+    frameClass: 'h-[250px] w-[300px] max-w-full overflow-hidden',
+  },
+  mobileBanner: {
+    src: 'https://closurenosy.com/7e0227d8fd58ab9b2498a53ff98cb59c/invoke.js',
+    options: {
+      key: '7e0227d8fd58ab9b2498a53ff98cb59c',
+      format: 'iframe',
+      height: 50,
+      width: 320,
+      params: {},
+    },
+    frameClass: 'h-[50px] w-[320px] max-w-full overflow-hidden',
+  },
+  leaderboard: {
+    src: 'https://closurenosy.com/de52a076a65361626062feb4170a8063/invoke.js',
+    options: {
+      key: 'de52a076a65361626062feb4170a8063',
+      format: 'iframe',
+      height: 90,
+      width: 728,
+      params: {},
+    },
+    frameClass: 'h-[90px] w-[728px] max-w-full overflow-hidden',
+  },
+} as const;
+
+const { variant, media, class: className = '', label } = Astro.props;
+const enabled = import.meta.env.PUBLIC_CLOSURENOSY_ADS === 'true';
+const config = ads[variant];
+const current = Astro.currentLocale;
+const sharedStrings =
+  current && isLocale(current)
+    ? ((getUi(current).shared ?? {}) as unknown as Record<string, string>)
+    : {};
+const adLabel = label ?? sharedStrings.adLabel ?? 'Advertisement';
+---
+
+{enabled && (
+  <aside
+    class={`my-6 flex flex-col items-center justify-center gap-1 ${className}`.trim()}
+    aria-label={adLabel}
+    data-closure-nosy-ad
+    data-closure-nosy-variant={variant}
+    data-closure-nosy-src={config.src}
+    data-closure-nosy-options={JSON.stringify(config.options)}
+    data-closure-nosy-media={media}
+  >
+    <span class="text-[10px] uppercase tracking-wider text-muted-foreground">{adLabel}</span>
+    {config.containerId ? (
+      <div id={config.containerId} class={config.frameClass} data-closure-nosy-target />
+    ) : (
+      <div class={config.frameClass} data-closure-nosy-target />
+    )}
+  </aside>
+)}

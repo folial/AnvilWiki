@@ -8,14 +8,18 @@
 import { defaultLocale, isLocale, type Locale } from '~/i18n/routing';
 import { siteUrl } from '~/config/site';
 
+/** Return the public canonical path shape used by this site. */
+export function canonicalPath(path: string): string {
+  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  const withoutTrailingSlash = cleanPath.replace(/\/+$/, '');
+  return withoutTrailingSlash ? `${withoutTrailingSlash}/` : '/';
+}
+
 /** Build a path with the locale prefix applied (or none for default locale). */
 export function localizePath(path: string, locale: Locale): string {
-  const cleanPath = path.startsWith('/') ? path : `/${path}`;
+  const cleanPath = canonicalPath(path);
   if (locale === defaultLocale) return cleanPath;
-  // For the root path "/", avoid producing "/<locale>/" (trailing slash).
-  // The site uses trailingSlash: 'never', so "/ja/" would 404.
-  if (cleanPath === '/') return `/${locale}`;
-  return `/${locale}${cleanPath}`;
+  return cleanPath === '/' ? `/${locale}/` : `/${locale}${cleanPath}`;
 }
 
 /** Build an absolute URL (with domain) for a path + locale. */
@@ -28,12 +32,12 @@ export function homeUrl(locale: Locale): string {
   return localizePath('/', locale);
 }
 
-/** List page URL for a category + locale. e.g. localizeListPath('bosses', 'en') -> '/bosses' */
+/** List page URL for a category + locale. */
 export function listPath(category: string, locale: Locale): string {
   return localizePath(`/${category}`, locale);
 }
 
-/** Article detail URL. e.g. detailPath('bosses', 'emberfang', 'en') -> '/bosses/emberfang' */
+/** Article detail URL. */
 export function detailPath(category: string, slug: string, locale: Locale): string {
   return localizePath(`/${category}/${slug}`, locale);
 }

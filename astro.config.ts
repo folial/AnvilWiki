@@ -109,14 +109,16 @@ function buildLastmodMap(noindexPaths: Set<string>): Map<string, string> {
   return map;
 }
 
-const noindexPaths = new Set<string>();
+// Redirect-only URLs and thin aggregations must never be submitted to Google.
+const noindexPaths = new Set<string>(['/faq/']);
 const lastmodMap = buildLastmodMap(noindexPaths);
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://anvilwiki.pages.dev',
+  site: process.env.SITE_URL || 'https://exarkwiki.online',
   output: 'static',
-  trailingSlash: 'never',
+  // Keep page URLs, metadata, sitemap, RSS, and search results consistent.
+  trailingSlash: 'always',
   image: {
     // Emit explicit width/height on responsive <Image> output to prevent CLS.
     responsiveStyles: true,
@@ -144,7 +146,12 @@ export default defineConfig({
       },
       // noindex articles stay out of the sitemap (self-contradictory signal
       // otherwise — the page asks not to be indexed while the sitemap submits it).
-      filter: (url) => !noindexPaths.has(decodeURIComponent(new URL(url).pathname)),
+      filter: (url) => {
+        const pathname = decodeURIComponent(new URL(url).pathname);
+        // Tag aggregations are useful navigation aids but are thin, repetitive
+        // pages; keep them out of the index until each topic has enough depth.
+        return !noindexPaths.has(pathname) && !pathname.startsWith('/tags/');
+      },
       // Inject <lastmod> from article frontmatter (see buildLastmodMap).
       serialize(item) {
         try {

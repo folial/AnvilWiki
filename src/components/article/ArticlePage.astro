@@ -16,12 +16,14 @@ import { Icon } from 'astro-icon/components';
 import { render } from 'astro:content';
 import LocaleLayout from '~/components/layout/LocaleLayout.astro';
 import InContentAd from '~/components/ads/InContentAd.astro';
+import ClosureNosyAd from '~/components/ads/ClosureNosyAd.astro';
 import Comments from '~/components/article/Comments.astro';
 import TableOfContents from '~/components/article/TableOfContents.astro';
 import ShareButton from '~/components/article/ShareButton.astro';
 import BossStatCard from '~/components/article/BossStatCard.astro';
 import CodesTable from '~/components/article/CodesTable.astro';
 import ArticleGallery from '~/components/article/ArticleGallery.astro';
+import ArticleCover from '~/components/article/ArticleCover.astro';
 import BackToTop from '~/components/article/BackToTop.astro';
 import WikiSidebar from '~/components/sidebar/WikiSidebar.astro';
 import { NAVIGATION_CONFIG } from '~/config/navigation';
@@ -64,6 +66,8 @@ const categoryLabel = overview?.overviewTitle ?? nav[category] ?? category;
 const coverUrl = entry.data.image
   ? `${siteUrl}${entry.data.image.src}`
   : `${siteUrl}/images/hero.jpg`;
+const coverAlt = entry.data.imageAlt ?? `${entry.data.title} gameplay screenshot`;
+const coverCaption = entry.data.imageCaption ?? shared.verifiedScreenshot ?? 'In-game screenshot';
 
 const related = await getRelatedEntries(entry, locale, 3);
 
@@ -85,6 +89,10 @@ const { Content, headings } = await render(entry);
 
 const author = entry.data.author ?? site.defaultAuthor;
 const authorInfo = getAuthor(author);
+const authorType = author === site.defaultAuthor ? 'Organization' as const : 'Person' as const;
+const sources = entry.data.sources.length > 0
+  ? entry.data.sources
+  : [{ label: 'Official Exark Steam page', url: site.social.official }];
 const summary = entry.data.summary;
 const outdated = isPossiblyOutdated(category, entry.data.lastModified, entry.data.date);
 
@@ -113,7 +121,8 @@ const jsonLd = [
     category,
     slug,
     locale,
-    authorName: entry.data.author,
+    authorName: author,
+    authorType,
     authorSameAs: authorInfo?.sameAs,
   }),
   breadcrumbJsonLd({
@@ -177,7 +186,7 @@ const jsonLd = [
       </div>
       <h1 class="mt-2 text-3xl font-extrabold tracking-tight md:text-4xl" data-pagefind-meta={`title:${entry.data.title}`}>{entry.data.title}</h1>
       <p class="mt-3 text-muted-foreground">{entry.data.description}</p>
-      <div class="mt-4 flex items-center gap-4 text-xs text-muted-foreground">
+      <div class="mt-4 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
         <span class="inline-flex items-center gap-1">
           <Icon name="lucide:calendar" class="h-3.5 w-3.5" />
           {entry.data.date.toLocaleDateString(locale, { timeZone: 'UTC' })}
@@ -226,7 +235,7 @@ const jsonLd = [
           <Icon name="lucide:clock" class="h-3.5 w-3.5" />
           {readMinutes} {shared.minuteRead}
         </span>
-        <span class="ml-auto">
+        <span class="ml-auto shrink-0">
           <ShareButton
             title={entry.data.title}
             labels={{
@@ -237,6 +246,19 @@ const jsonLd = [
           />
         </span>
       </div>
+      {entry.data.image && (
+        <figure class="mt-6 overflow-hidden rounded-lg border border-border bg-card">
+          <ArticleCover
+            src={entry.data.image}
+            alt={coverAlt}
+            class="aspect-video w-full object-cover"
+            sizes="(max-width: 768px) 100vw, 768px"
+          />
+          <figcaption class="border-t border-border px-3 py-2 text-xs text-muted-foreground">
+            {coverCaption}
+          </figcaption>
+        </figure>
+      )}
     </header>
 
     {/* Quick Answer / TL;DR 鈥?answer-first for AI Overviews & featured snippets */}
@@ -326,6 +348,28 @@ const jsonLd = [
       <Content />
     </div>
 
+    {/* Verification block: make freshness and evidence visible to readers. */}
+    <section class="mt-10 rounded-lg border border-border bg-card p-5" aria-labelledby="verification-heading">
+      <h2 id="verification-heading" class="flex items-center gap-2 text-lg font-bold">
+        <Icon name="lucide:badge-check" class="h-5 w-5 text-nav" />
+        {shared.verification ?? 'Verification & sources'}
+      </h2>
+      <p class="mt-2 text-sm text-muted-foreground">
+        {shared.verifiedFor ?? 'Checked against Exark'} {entry.data.gameVersion ?? 'the current release'}
+        {entry.data.lastModified && ` · ${shared.lastUpdated ?? 'Last updated'} ${entry.data.lastModified.toLocaleDateString(locale, { timeZone: 'UTC' })}`}
+      </p>
+      <ul class="mt-3 list-disc space-y-1 pl-5 text-sm">
+        {sources.map((source) => (
+          <li>
+            <span class="mr-1 text-muted-foreground">{shared.sourceLabel ?? 'Source'}:</span>
+            <a href={source.url} target="_blank" rel="noopener noreferrer" class="text-nav hover:underline">
+              {source.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     {/* Fallback videos 鈥?only IDs NOT inlined in the body via <Video/>.
         Inline <Video> is the preferred placement; this bottom section is a
         legacy/fallback so frontmatter-only articles keep working. */}
@@ -360,8 +404,13 @@ const jsonLd = [
       )
     }
 
-    {/* In-content ad before related articles */}
-    <InContentAd />
+    {/* In-content ads before related articles; each format loads only on its target viewport. */}
+    <div class="space-y-2">
+      <InContentAd />
+      <div class="hidden md:block">
+        <ClosureNosyAd variant="rectangle" media="(min-width: 768px)" />
+      </div>
+    </div>
 
     {/* Related */}
     {

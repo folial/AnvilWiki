@@ -48,8 +48,10 @@ export function articleJsonLd(opts: {
   category: string;
   slug: string;
   locale: Locale;
-  /** Named author (E-E-A-T) — renders as Person; falls back to the Organization. */
+  /** Named author (E-E-A-T). */
   authorName?: string;
+  /** Schema type for the named author; editorial teams should use Organization. */
+  authorType?: 'Person' | 'Organization';
   /** Profile URLs folded into the Person's sameAs (knowledge-graph signal). */
   authorSameAs?: string[];
 }) {
@@ -63,6 +65,7 @@ export function articleJsonLd(opts: {
     slug,
     locale,
     authorName,
+    authorType = 'Person',
     authorSameAs,
   } = opts;
   const coverUrl = image
@@ -72,7 +75,7 @@ export function articleJsonLd(opts: {
     : `${siteUrl}/images/hero.webp`;
   const author = authorName
     ? {
-        '@type': 'Person',
+        '@type': authorType,
         name: authorName,
         ...(authorSameAs && authorSameAs.length > 0 ? { sameAs: authorSameAs } : {}),
       }

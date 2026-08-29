@@ -42,7 +42,7 @@ export const GET: APIRoute = async (context) => {
         pubDate: e.data.date,
         // Pass an ABSOLUTE URL — @astrojs/rss normalizes relative links by
         // appending a trailing slash, which 404s on this site
-        // (trailingSlash: 'never'). See the same class of bug in SearchButton.
+        // (trailingSlash: 'always').
         link: `${siteUrl}${detailPath(e.data.category, slug, defaultLocale)}`,
         categories: [e.data.category],
       };

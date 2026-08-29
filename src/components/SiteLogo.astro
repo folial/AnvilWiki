@@ -6,13 +6,13 @@
  * Props:
  *   size — size/color classes (default "h-7 w-7")
  */
-const { size = 'h-7 w-7' } = Astro.props;
+const { size = 'h-7 w-7', class: className } = Astro.props;
 ---
 <svg
   viewBox="0 0 48 48"
   fill="none"
   xmlns="http://www.w3.org/2000/svg"
-  class:list=[size]
+  class:list={[size, className]}
   aria-hidden="true"
 >
   <!-- Green sun (the baleful orb of radiation) -->

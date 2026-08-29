@@ -33,6 +33,8 @@ export const NAVIGATION_CONFIG: NavigationItem[] = [
   { key: 'houses', path: '/houses', icon: 'lucide:folder', isContentType: true, order: 2 },
   { key: 'buildings', path: '/buildings', icon: 'lucide:folder', isContentType: true, order: 3 },
   { key: 'crew', path: '/crew', icon: 'lucide:folder', isContentType: true, order: 4 },
+  { key: 'relics', path: '/relics', icon: 'lucide:gem', isContentType: true, order: 5 },
+  { key: 'updates', path: '/updates', icon: 'lucide:history', isContentType: true, order: 6 },
 ];
 
 /** Derived list of content type slugs (e.g. ['bosses', 'guides', 'items', 'codes']). */

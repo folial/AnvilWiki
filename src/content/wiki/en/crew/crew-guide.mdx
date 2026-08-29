@@ -1,38 +1,165 @@
 ---
-title: "Exark Crew Guide - Best Crew Members and Assignments"
-description: "Learn how to hire and assign crew in Exark, which crew members to prioritize, and how crew skills boost your buildings."
+title: "Exark Crew Guide - Assignments, Tags and Expend Decisions"
+description: "Learn how to hire and assign Exark crew, compare repeated bonuses with expend effects, and use crew tags to improve Food, Guild and combat builds."
 category: crew
 date: 2026-08-18
+lastModified: 2026-08-30
+gameVersion: "1.03"
+author: "Exark Wiki Editorial Team"
 image: "../../../../assets/covers/exark-screenshot-3.jpg"
-lastModified: 2026-08-18
-gameVersion: "1.0"
-summary: "Crew members in Exark have unique skills that improve the buildings they are assigned to. Assign crew to your most important production buildings first, and hire new crew with Inspiration."
-tags: ["crew", "guide"]
+imageAlt: "Exark crew management screen with specialists assigned to ark buildings"
+imageCaption: "Crew is a layout decision: each assignment should improve a repeated cycle, a tag chain or a critical timing window."
+summary: "Assign Exark crew to the most frequent or most important building, spend Inspiration only when the new role fits the engine, and decide between long-term assignment and a one-time Expend effect."
+sources:
+  - label: "Official Exark Steam page"
+    url: "https://store.steampowered.com/app/3435610/Exark/"
+  - label: "Official Exark Patch 1.03 announcement"
+    url: "https://steamcommunity.com/app/3435610/allnews/"
+  - label: "Ultra C - Exark gameplay video"
+    url: "https://www.youtube.com/watch?v=I594xclwQ5c"
+  - label: "Wanderbots - Exark gameplay video"
+    url: "https://www.youtube.com/watch?v=MZ8BWuNOwSU"
+  - label: "Sifd - Exark gameplay video (sponsored)"
+    url: "https://www.youtube.com/watch?v=fenG1YeJpik"
+videos: ["I594xclwQ5c", "MZ8BWuNOwSU", "fenG1YeJpik"]
+gallery:
+  - image: "../../../../assets/tooltips/crew-star-sigil-seer-tooltip.jpg"
+    caption: "Crew tooltip reference: check the tag, assignment effect and House identity before hiring."
+    alt: "Exark Star Sigil Seer crew tooltip"
+  - image: "../../../../assets/tooltips/building-squallmill-tooltip.jpg"
+    caption: "The best crew assignment depends on the building's cycle, tag and range."
+    alt: "Exark building tooltip for crew assignment planning"
+tags: ["crew", "assignments", "inspiration", "tags", "build", "progression"]
 draft: false
 ---
 
 ## What Are Crew Members in Exark?
 
-Crew members are specialists you can hire to work in your buildings. Each crew member has unique skills that boost the building they are assigned to.
+Crew members are specialists that can be hired, assigned to a building, used as a tag in a synergy, or expended for a one-time effect. They are not a separate decoration layer: crew changes the value of the building slot, the resource cycle and the route you can safely take.
+
+The best crew member is therefore contextual. A Food specialist is usually more important when the ark is barely cycling; a damage or trigger specialist is more valuable after the weapon and its supporting layout are already active.
 
 ## How to Hire Crew
 
-You need Inspiration to hire crew members. Inspiration is earned through dedicated buildings and events during your voyage.
+Inspiration is the main resource for hiring or unlocking crew during a voyage. Build enough Inspiration to improve the next decision, but do not add Inspiration buildings so quickly that Food turns negative.
 
-## How to Assign Crew
+When a draft offers a new crew member, check these fields before spending:
 
-Assign crew members to your most important buildings:
+| Field | Why it matters |
+|-------|----------------|
+| **Tag** | It may complete a Guild, creature, Artisan, military or other chain |
+| **Assignment effect** | The bonus may apply only to a building or cycle type |
+| **Trigger** | It may activate on assignment, acquisition, flight, settlement or combat |
+| **Slot cost** | The building may not have room for the crew member |
+| **House glyph** | Patch 1.03 makes House-specific content easier to identify |
+| **Expend effect** | The immediate benefit may compete with repeated assignment value |
 
-| Priority | Building Type | Why |
-|----------|--------------|-----|
-| 1 | Food buildings | Keep your engine running |
-| 2 | Production buildings | Expand your ark faster |
-| 3 | Gold buildings | Maximize market efficiency |
+The tooltip is the source of truth for the current version. The public game description and patch notes establish the system, but not a complete live roster or every numeric skill value.
 
-## Crew Tips
+![Exark crew tooltip showing a specialist's tag and assignment effect](../../../../assets/tooltips/crew-star-sigil-seer-tooltip.jpg)
 
-- Always staff key buildings - crew bonuses compound over time.
-- Match crew skills to building type.
-- Do not leave buildings empty - even a mismatched crew member is better than none.
+## Where Should I Assign Crew First?
 
-> Specific crew member names, skill values, and unlock conditions are still being verified from the 1.0 release.
+Use this default priority, then adjust for the current bottleneck:
+
+| Priority | Building role | Why |
+|----------|---------------|-----|
+| 1 | Food or cycle engine | Keeps every later building active |
+| 2 | Main Production or Inspiration source | Improves the quality of future drafts |
+| 3 | Primary weapon or Armor source | Helps the route survive when combat is the limiting factor |
+| 4 | Gold or market engine | Buys flexibility when the route needs it |
+| 5 | Trigger or multiplier building | Scales after the base cycle is already reliable |
+
+A mismatched crew member is not always better than an empty slot. If the assignment consumes a slot needed by a trigger or removes a tag interaction, wait for a better match.
+
+## Assignment vs Expend: The Key Crew Decision
+
+### Assign for Repeated Value
+
+Assign a crew member when the building will cycle often enough for the bonus to pay back. This is especially strong on Food producers, fast production buildings and the main weapon once the route is stable.
+
+Ask:
+
+- How many cycles will happen before the next settlement?
+- Does the building already have the range, Food and trigger conditions it needs?
+- Does the crew member add a tag that improves another object?
+
+### Expend for Immediate Value
+
+Expend a crew member when the one-time effect solves an immediate timing problem: a stalled Food engine, a needed upgrade, a required building or a dangerous combat window.
+
+Do not expend automatically because a crew member has no obvious assignment. Keep the member if the next route or building can activate a better repeated bonus. Conversely, do not keep a crew member forever if its assignment cannot cycle before Morale reaches zero.
+
+## Crew Tags and Building Synergy
+
+Tags can make a crew member worth more than its printed assignment effect. A Guild-focused board may want multiple Guild identities; an Artisan or academic board may value a different set; a military engine may need crew that amplifies weapons, control or Armor.
+
+Wanderbots' run shows how reading tags can change which crew member is chosen, while Sifd's Guild-focused run demonstrates how crew can make a wider tag chain work. The general sequence is:
+
+1. decide the current engine;
+2. count the matching tags already on the ark;
+3. check whether the new crew member adds a repeated benefit or only a label;
+4. assign it where the building will cycle;
+5. keep enough open slots for a route-specific answer.
+
+## Crew in Food and Production Builds
+
+Food and Production crew often have the highest early value because they compound across later cycles. A small bonus on a fast producer can supply the Food, Production and Inspiration needed to obtain stronger crew later.
+
+Ultra C's run is a useful illustration of the order: solve the Food shortage, then use better production and crew interactions to expand. Adding a late-game multiplier before the foundation works usually produces a board that looks sophisticated but cannot cycle.
+
+## Crew in Military Builds
+
+Military crew should be assigned only when the weapon has the space, range and Food support to fire consistently. Compare the crew bonus with the weapon's cycle time and the Morale gained from attacks.
+
+Patch 1.03 adds floating text for Morale gained from attacking military buildings. Use the feedback after assigning a crew member: if the attack is still not paying back incoming damage, the next crew slot may belong on Food, Armor, control or cycle speed instead.
+
+## Crew, Space and Immovable Buildings
+
+Crew occupies the same strategic space as buildings and relic effects. An Immovable building with no crew slot or no valid neighbor can permanently reduce the value of the board. Patch 1.03 makes the Immovable tag visible on Rite buildings, so check it before assigning the first specialist around that area.
+
+When space becomes tight, prefer crew that:
+
+- improves an already fast cycle;
+- completes a tag chain already present;
+- replaces the need for a separate building;
+- supports both economy and combat through a global effect.
+
+## What Recent Gameplay Videos Teach
+
+The linked runs are useful because they show crew decisions over time rather than as isolated tooltips:
+
+- **Ultra C:** crew assignment is strongest after the Food bottleneck is understood; trigger and crit engines need a stable base.
+- **Wanderbots:** tags and repeated crew acquisition can reshape the whole ark, but the board still needs space and an exit plan.
+- **Sifd:** Guild and crew stacking can create very high output, yet late enemies and limited space can expose a missing defense or damage type.
+
+These are observations from public gameplay videos, not universal tier rankings. The draft, House, route and version can change a crew member's value.
+
+## A Practical Crew Workflow
+
+1. Read the tooltip and identify the tag, trigger and House glyph.
+2. Name the current bottleneck: Food, Production, Inspiration, Gold, Morale or space.
+3. Assign the crew member to the most frequent relevant cycle.
+4. If no assignment pays back, compare the Expend effect with the risk of keeping the member.
+5. Recheck the building after upgrades, rigging, mounting or a route change.
+6. Record the version and a screenshot before adding an exact value to a database or tier list.
+
+## FAQ: Exark Crew
+
+### Which crew should beginners assign first?
+
+Start with the crew member that improves the Food or most frequent resource cycle. Move to Production, Inspiration or the main weapon when that foundation is stable.
+
+### Should I save crew instead of expending them?
+
+Compare repeated assignment value with the immediate effect. Expend when it prevents a near-term collapse or unlocks a key timing window; assign when the building will cycle enough to repay the bonus.
+
+### How do I identify House-specific crew?
+
+Patch 1.03 adds a House glyph to House-specific crew, buildings and items in their tooltip backgrounds.
+
+### Why does my crew bonus not seem to work?
+
+Check the assigned building's tags, range, cycle status, trigger condition and available slot. A crew member can be correctly assigned but still attached to a building that is not cycling.
+
+> **Verification note:** This guide uses official system descriptions plus paraphrased observations from the linked public gameplay videos. Exact crew values and unlock conditions should be confirmed from a 1.03 tooltip before being treated as database facts.

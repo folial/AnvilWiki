@@ -13,18 +13,12 @@ import {
 describe('url helpers', () => {
   describe('localizePath', () => {
     it('returns the path unchanged for the default locale (en)', () => {
-      expect(localizePath('/bosses', 'en')).toBe('/bosses');
-      expect(localizePath('/bosses/emberfang', 'en')).toBe('/bosses/emberfang');
-    });
-
-    it('prepends the locale prefix for non-default locales', () => {
-      expect(localizePath('/bosses', 'ja')).toBe('/ja/bosses');
-      expect(localizePath('/bosses/emberfang', 'ja')).toBe('/ja/bosses/emberfang');
+      expect(localizePath('/bosses', 'en')).toBe('/bosses/');
+      expect(localizePath('/bosses/emberfang', 'en')).toBe('/bosses/emberfang/');
     });
 
     it('ensures leading slash on input without one', () => {
-      expect(localizePath('about', 'en')).toBe('/about');
-      expect(localizePath('about', 'ja')).toBe('/ja/about');
+      expect(localizePath('about', 'en')).toBe('/about/');
     });
   });
 
@@ -32,39 +26,31 @@ describe('url helpers', () => {
     it('returns / for default locale', () => {
       expect(homeUrl('en')).toBe('/');
     });
-    it('returns /ja for non-default locale', () => {
-      expect(homeUrl('ja')).toBe('/ja');
-    });
   });
 
   describe('listPath', () => {
     it('builds the correct list URL for each locale', () => {
-      expect(listPath('bosses', 'en')).toBe('/bosses');
-      expect(listPath('bosses', 'ja')).toBe('/ja/bosses');
-      expect(listPath('codes', 'en')).toBe('/codes');
+      expect(listPath('bosses', 'en')).toBe('/bosses/');
+      expect(listPath('codes', 'en')).toBe('/codes/');
     });
   });
 
   describe('detailPath', () => {
     it('builds the correct article URL for each locale', () => {
-      expect(detailPath('bosses', 'emberfang', 'en')).toBe('/bosses/emberfang');
-      expect(detailPath('bosses', 'emberfang', 'ja')).toBe('/ja/bosses/emberfang');
+      expect(detailPath('bosses', 'emberfang', 'en')).toBe('/bosses/emberfang/');
     });
 
     it('handles nested slugs', () => {
       expect(detailPath('guides', 'early-game/beginner', 'en')).toBe(
-        '/guides/early-game/beginner',
-      );
-      expect(detailPath('guides', 'early-game/beginner', 'ja')).toBe(
-        '/ja/guides/early-game/beginner',
+        '/guides/early-game/beginner/',
       );
     });
   });
 
   describe('localeFromPath', () => {
-    it('extracts the locale from a prefixed path', () => {
-      expect(localeFromPath('/ja/bosses/emberfang')).toBe('ja');
-      expect(localeFromPath('/ja')).toBe('ja');
+    it('falls back to the default locale for an unconfigured prefix', () => {
+      expect(localeFromPath('/ja/bosses/emberfang')).toBe('en');
+      expect(localeFromPath('/ja')).toBe('en');
     });
 
     it('returns the default locale when no prefix is present', () => {
@@ -104,29 +90,26 @@ describe('slugifyTag (CJK / non-ASCII fallback)', () => {
 });
 
 describe('absoluteUrl', () => {
-  it('prefixes siteUrl and applies the locale prefix rules', () => {
-    expect(absoluteUrl('/bosses', 'en')).toMatch(/^https:\/\/[^/]+\/bosses$/);
-    expect(absoluteUrl('/bosses', 'ja')).toMatch(/^https:\/\/[^/]+\/ja\/bosses$/);
-    expect(absoluteUrl('/', 'ja')).toMatch(/^https:\/\/[^/]+\/ja$/);
+  it('prefixes siteUrl and applies the trailing slash rule', () => {
+    expect(absoluteUrl('/bosses', 'en')).toMatch(/^https:\/\/[^/]+\/bosses\/$/);
   });
 });
 
 describe('languageAlternates', () => {
   it('builds absolute hreflang entries for exactly the given locales', () => {
-    const alts = languageAlternates((loc) => detailPath('bosses', 'x', loc), ['en', 'ja']);
-    expect(alts).toHaveLength(2);
-    expect(alts[0]).toEqual({ hreflang: 'en', href: expect.stringMatching(/\/bosses\/x$/) });
-    expect(alts[1]).toEqual({ hreflang: 'ja', href: expect.stringMatching(/\/ja\/bosses\/x$/) });
+    const alts = languageAlternates((loc) => detailPath('bosses', 'x', loc), ['en']);
+    expect(alts).toHaveLength(1);
+    expect(alts[0]).toEqual({ hreflang: 'en', href: expect.stringMatching(/\/bosses\/x\/$/) });
   });
 
   it('never emits x-default (BaseLayout derives it separately)', () => {
-    const alts = languageAlternates((loc) => listPath('guides', loc), ['en', 'ja']);
+    const alts = languageAlternates((loc) => listPath('guides', loc), ['en']);
     expect(alts.some((a) => a.hreflang === 'x-default')).toBe(false);
   });
 
   it('honors a reduced locale list (single-language article)', () => {
-    const alts = languageAlternates((loc) => detailPath('bosses', 'x', loc), ['ja']);
+    const alts = languageAlternates((loc) => detailPath('bosses', 'x', loc), ['en']);
     expect(alts).toHaveLength(1);
-    expect(alts[0].hreflang).toBe('ja');
+    expect(alts[0].hreflang).toBe('en');
   });
 });

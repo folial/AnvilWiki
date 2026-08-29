@@ -1,0 +1,101 @@
+---
+title: "Exark Stat Cap Build - Wizard Guild Multiplier Strategy"
+description: "A verified Exark stat cap build: stack Wizard Guild growth with consumption multipliers, feed captain Inspiration, and hit the Infinity ceiling on every resource."
+category: guides
+date: 2026-08-26
+image: "../../../../assets/covers/exark-screenshot-4.jpg"
+lastModified: 2026-08-28
+gameVersion: "1.03"
+author: "Exark Wiki Editorial Team"
+summary: "Stack Wizard Guild base growth with consumption multipliers, then feed captain Inspiration to snowball to the stat ceiling. Patch crit and multi-hit with Inventors; keep one military building."
+sources:
+  - label: "Official Exark Steam page"
+    url: "https://store.steampowered.com/app/3435610/Exark/"
+tags: ["combat", "build", "economy", "progression"]
+draft: false
+---
+import Callout from '~/components/mdx/Callout.astro';
+
+![Exark ark ship screenshot showing a production-focused build](../../../../assets/covers/exark-screenshot-5.jpg)
+
+## What Is the Stat Cap Build in Exark?
+
+The stat cap build pushes every number on your ark — resources, production, inspiration, and damage — to the game's Infinity ceiling. I verified it end to end on a House Arioch run: the scoreboard maxed every output at 1,000,000,000 and the run reached the Infinity tier on resources.
+
+The engine has four moving parts: a high-base-growth guild building, consumption multipliers that double both gain and drain, captain-driven Inspiration that snowballs recruitment, and Inventor buffs that patch the last stat gaps.
+
+## How Does the Core Loop Work?
+
+The loop turns base growth into a self-feeding multiplier chain.
+
+| Step | Building / mechanic | What it does |
+|------|--------------------|--------------|
+| **1. Base growth** | Guild building (upgrade trigger) | `0.5s 消耗6: 获得 1.264373E+31`, per-second output 2.528745E+27 |
+| **2. Doubling** | Honor Wizard (consume effect) | Permanently doubles the building's resource output and damage bonus |
+| **3. Growth on upgrade** | Guild "per upgrade +7" trigger | Each building upgrade permanently adds +7 output to this building |
+| **4. Trigger count** | +19 trigger stacks | Every action fires the gain effect far more often |
+
+With the guild at 3/3 upgrades and 19 trigger stacks, the per-second resource bar runs at 2.5×10²⁷ — and by the end of the run the same building reaches **Infinity** (`0.5s 消耗15: 获得 Infinity`).
+
+## What Do Captains and Inspiration Contribute?
+
+Inspiration scales linearly per level, and each guild-line captain you hire grants a large Inspiration dump. Higher Inspiration then raises the chance of higher-level captains appearing in the recruit pool, so the loop compounds.
+
+In the verified run the scoreboard showed **Inspiration output maxed at 1,000,000,000**, alongside food and production at the same cap. The captain → Inspiration → better captain chain is what carries you across the finish line.
+
+## What Is the Final Loadout?
+
+The endgame ark stays lean: one building per production type, one military building, and the rest as buffs.
+
+| Slot | Count | Role |
+|------|-------|------|
+| Production (food / gold / production) | 1 each | Keep the engine running |
+| Military | 1 | Survive the final waves |
+| Support / buff | rest | Stack trigger, crit, multi-hit, and output multipliers |
+
+## How Do I Patch Crit and Multi-Hit?
+
+Stat gaps come from Inventor-style sources. In my run the missing crit and multi-hit were covered by:
+
+| Source | Effect |
+|--------|--------|
+| **Archmage (assigned)** | +70% multi-hit chance to the building |
+| **Lodestone Compass** (consume) | Permanently +20% crit rate to the building |
+| **Inventor's Guild** | On acquisition, gain 2 items; final tier grants +4 trigger count |
+| **Archives** | +1 consume-trigger count |
+| **Artificial Heart** | Permanently +1 trigger count |
+| **Charon's Twin Coins** (relic) | +1 consume-trigger count |
+
+A finished production building in the run showed **crit rate 120%, crit multiplier x10.4, multi-hit 60%** — and the flagship center hit **crit rate 200%, multi-hit 160%**.
+
+## What Are the Key Output Numbers?
+
+The run's final stats, as shown on the building cards:
+
+| Building | Output / stat |
+|----------|---------------|
+| Guild building (MK94) | `0.5s 消耗15: 获得 Infinity`; crit 120% / x10.4 / multi 60% |
+| Expansion platform (MK177) | `0.5s: 获得 1.572887E+07`; crit 120% / x6.8 / multi 60% |
+| Volley launcher (MK173) | Each tile cycle: **4.222125E+17 damage**; +32 trigger count; crit 120% / x11.1 / multi 60% |
+| Scoreboard (stage 9 victory) | Food / gold / production / inspiration / damage each **1,000,000,000**; new record |
+
+<Callout type="tip" title="Crew crew bonuses (Hyperion Core)">
+The Hyperion Core assigns four crew roles to the center building: **Laborer +50% multi-hit**, **Engineer +50% crit rate**, **Artisan +4 output**, **Merchant +1 crit multiplier**. Put your highest-level crew here once the loop is running.
+</Callout>
+
+## Which Relics Should I Pick?
+
+Relic priority from my runs:
+
+1. **Consume-trigger relics** (Charon's Twin Coins) — the single biggest loop driver.
+2. **Permanent stat relics** (Lodestone Compass +20% crit, Crimson Core +1 resource output per consume).
+3. **Recycling / crew-recovery relics** — keep engine pieces in play.
+4. Everything else is optional — pick whatever fits the current board.
+
+## Does This Work at Higher Difficulty?
+
+Yes. The build scales on growth ratios, not early raw stats, so it holds at higher danger ratings. My run cleared **stage 9/9 with the victory reward (remaining morale) maxed at 1,000,000,000** — after which I entered the endless void. Note that the endless mode stutters once numbers reach Infinity tier, so expect frame drops rather than a gameplay wall.
+
+## Endless Mode Notes
+
+Once you enter the endless void, the void-ray enemies keep scaling and every kill chains another summon. Your per-cycle damage at that point is 4×10¹⁷ or higher, so the bottleneck is performance, not firepower. If the game chugs, that is the Infinity tier doing its job.

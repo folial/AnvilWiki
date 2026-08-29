@@ -3,7 +3,7 @@
   "site": {
     "name": "Exark Wiki",
     "shortName": "Exark Wiki",
-    "description": "Complete Exark wiki with guides, houses, buildings, and crew tips. Updated by the community.",
+    "description": "Exark fan wiki with beginner guides, Great Houses, buildings, crew, relics, builds, and patch notes.",
     "tagline": "Build your ark. Survive the voyage.",
     "legalNotice": "Exark Wiki is a fan-made community site. Not affiliated with or endorsed by the game developer."
   },
@@ -12,7 +12,11 @@
     "guides": "Guides",
     "houses": "Houses",
     "buildings": "Buildings",
-    "crew": "Crew"
+    "crew": "Crew",
+    "relics": "Relics",
+    "updates": "Updates",
+    "menu": "Open menu",
+    "close": "Close"
   },
   "search": {
     "placeholder": "Search the wiki...",
@@ -108,6 +112,10 @@
     "feedbackNo": "No",
     "breadcrumbAria": "Breadcrumb",
     "paginationAria": "Article pagination"
+    ,"verifiedScreenshot": "In-game screenshot"
+    ,"verification": "Verification & sources"
+    ,"verifiedFor": "Checked against Exark"
+    ,"sourceLabel": "Source"
   },
   "overview": {
     "guides": {
@@ -125,12 +133,20 @@
     "crew": {
       "overviewTitle": "Exark Crew",
       "overviewDescription": "Crew members, skills, and assignment tips."
+    },
+    "relics": {
+      "overviewTitle": "Exark Relics",
+      "overviewDescription": "Relic effects, carry limits, and the verified relic reference."
+    },
+    "updates": {
+      "overviewTitle": "Exark Patch Notes",
+      "overviewDescription": "Official Exark patch notes and player-facing changes, organized by version."
     }
   },
   "home": {
     "meta": {
-      "title": "Exark Wiki - Guides, Buildings & Houses",
-      "description": "Complete Exark wiki with beginner guides, house breakdowns, building priorities, and crew tips.",
+      "title": "Exark Wiki - Guides, Builds & Game Data",
+      "description": "Exark guides and reference pages for Great Houses, buildings, crew, relics, builds, and official patch notes.",
       "watermark": "Exark"
     },
     "updates": {
@@ -155,9 +171,9 @@
     "hero": {
       "badge": "Exark",
       "title": "Exark Wiki",
-      "description": "Complete Exark guides, houses, buildings, and crew.",
+      "description": "A fan-made Exark guide and reference for first runs, Great Houses, buildings, crew, relics, builds, and patch notes.",
       "ctaPrimary": "Beginner guide",
-"ctaSecondary": "Browse all"
+      "ctaSecondary": "Browse all guides"
     },
     "start": {
       "badge": "Quick start",
@@ -166,7 +182,9 @@
         { "title": "Guides", "description": "Browse guides", "icon": "lucide:book-open", "href": "/guides" },
         { "title": "Houses", "description": "Browse houses", "icon": "lucide:castle", "href": "/houses" },
         { "title": "Buildings", "description": "Browse buildings", "icon": "lucide:hammer", "href": "/buildings" },
-        { "title": "Crew", "description": "Browse crew", "icon": "lucide:users", "href": "/crew" }
+        { "title": "Crew", "description": "Browse crew", "icon": "lucide:users", "href": "/crew" },
+        { "title": "Relics", "description": "Browse relics", "icon": "lucide:gem", "href": "/relics" },
+        { "title": "Updates", "description": "Read patch notes", "icon": "lucide:history", "href": "/updates" }
       ]
     },
     "explore": {
@@ -204,7 +222,7 @@
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
     "copyright": "Copyright",
-    "copyrightText": "(c) 2026 Exark Wiki. All rights reserved.",
+    "copyrightText": "© 2026 Exark Wiki. All rights reserved.",
     "community": "Community",
     "legal": "Legal"
   }

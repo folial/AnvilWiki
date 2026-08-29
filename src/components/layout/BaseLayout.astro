@@ -14,6 +14,7 @@ import '~/styles/globals.css';
 import { site, siteUrl } from '~/config/site';
 import { defaultLocale, locales, OG_LOCALE_MAP, type Locale } from '~/i18n/routing';
 import { organizationJsonLd } from '~/lib/seo';
+import { canonicalPath } from '~/lib/url';
 import JsonLd from '~/components/seo/JsonLd.astro';
 import CookieConsent from './CookieConsent.astro';
 import { getUi } from '~/i18n/ui';
@@ -104,6 +105,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
 const cfBeaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN as string | undefined;
 const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT as string | undefined;
+const closureNosyAdsEnabled = import.meta.env.PUBLIC_CLOSURENOSY_ADS === 'true';
 
 // Consent banner labels (locale JSON `shared.*`; hardcoded fallbacks for a
 // locale whose JSON hasn't been translated yet).
@@ -133,8 +135,8 @@ const privacyLabel = footerStrings.privacyPolicy ?? 'Privacy Policy';
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="canonical" href={new URL(Astro.url.pathname, siteUrl).href} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={new URL(canonicalPath(Astro.url.pathname), siteUrl).href} />
 
     {/* hreflang alternates */}
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
@@ -162,7 +164,7 @@ const privacyLabel = footerStrings.privacyPolicy ?? 'Privacy Policy';
         </>
       ) : null
     }
-    <meta property="og:url" content={new URL(Astro.url.pathname, siteUrl).href} />
+    <meta property="og:url" content={new URL(canonicalPath(Astro.url.pathname), siteUrl).href} />
     <meta property="og:site_name" content={site.name} />
     {/* OG wants language_TERRITORY (en_US / ja_JP), not a bare ISO code. */}
     <meta property="og:locale" content={ogLocale} />
@@ -198,8 +200,64 @@ const privacyLabel = footerStrings.privacyPolicy ?? 'Privacy Policy';
       the visitor accepts. See GDPR note in AGENTS.md. No tracking env vars
       鈫?this block renders nothing 鈫?zero JS.
     */}
-    {(gaId || adsenseClient) && (
-      <script is:inline define:vars={{ gaId, adsenseClient }}>
+    {(gaId || adsenseClient || closureNosyAdsEnabled) && (
+      <script is:inline define:vars={{ gaId, adsenseClient, closureNosyAdsEnabled }}>
+        window.__awLoadClosureNosyAds = () => {
+          if (window.__awClosureNosyLoaded) return;
+          const slots = Array.from(document.querySelectorAll('[data-closure-nosy-ad]'));
+          if (slots.length === 0) return;
+          window.__awClosureNosyLoaded = true;
+
+          // The network's iframe units read the global `atOptions` value at
+          // execution time. Load units one by one so their configuration cannot
+          // be replaced by the next slot before the current script runs.
+          let chain = Promise.resolve();
+          slots.forEach((slot) => {
+            chain = chain.then(
+              () =>
+                new Promise((resolve) => {
+                  const media = slot.getAttribute('data-closure-nosy-media');
+                  if (media && !window.matchMedia(media).matches) {
+                    resolve();
+                    return;
+                  }
+
+                  if (slot.dataset.closureNosyLoaded === 'true') {
+                    resolve();
+                    return;
+                  }
+
+                  const src = slot.getAttribute('data-closure-nosy-src');
+                  if (!src) {
+                    resolve();
+                    return;
+                  }
+
+                  const variant = slot.getAttribute('data-closure-nosy-variant');
+                  if (variant !== 'native') {
+                    try {
+                      window.atOptions = JSON.parse(
+                        slot.getAttribute('data-closure-nosy-options') || '{}',
+                      );
+                    } catch {
+                      window.atOptions = {};
+                    }
+                  }
+
+                  const script = document.createElement('script');
+                  script.src = src;
+                  script.async = variant === 'native';
+                  script.setAttribute('data-closure-nosy-loader', 'true');
+                  script.onload = () => resolve();
+                  script.onerror = () => resolve();
+                  const target = slot.querySelector('[data-closure-nosy-target]') || slot;
+                  target.appendChild(script);
+                  slot.dataset.closureNosyLoaded = 'true';
+                }),
+            );
+          });
+        };
+
         window.__awLoadTrackers = () => {
           if (window.__awTrackersLoaded) return;
           window.__awTrackersLoaded = true;
@@ -224,6 +282,7 @@ const privacyLabel = footerStrings.privacyPolicy ?? 'Privacy Policy';
               adsenseClient;
             document.head.appendChild(s);
           }
+          if (closureNosyAdsEnabled) window.__awLoadClosureNosyAds?.();
         };
       </script>
     )}
@@ -288,7 +347,7 @@ const privacyLabel = footerStrings.privacyPolicy ?? 'Privacy Policy';
   <body class="min-h-screen bg-background text-foreground antialiased">
     <slot />
     {/* Consent banner 鈥?only rendered when tracking env vars are set. */}
-    {(gaId || adsenseClient) && (
+    {(gaId || adsenseClient || closureNosyAdsEnabled) && (
       <CookieConsent
         labels={{
           title: consentLabels.title,
